@@ -14,7 +14,7 @@ class Notification extends \Depage\Entity\PdoEntity
     /**
      * @brief fields
      **/
-    static protected $fields = array(
+    protected static $fields = [
         "id" => null,
         "uid" => null,
         "sid" => null,
@@ -24,12 +24,12 @@ class Notification extends \Depage\Entity\PdoEntity
         "options" => "",
         "delivery" => ",notification,",
         "date" => null,
-    );
+    ];
 
     /**
      * @brief primary
      **/
-    static protected $primary = array("id");
+    protected static $primary = ["id"];
 
     /**
      * @brief pdo object for database access
@@ -47,7 +47,8 @@ class Notification extends \Depage\Entity\PdoEntity
      *
      * @return      void
      */
-    public function __construct(\Depage\Db\Pdo $pdo) {
+    public function __construct(\Depage\Db\Pdo $pdo)
+    {
         parent::__construct($pdo);
 
         $this->pdo = $pdo;
@@ -80,7 +81,7 @@ class Notification extends \Depage\Entity\PdoEntity
      *
      * @return      auth_user
      */
-    static public function loadById($pdo, $id)
+    public static function loadById($pdo, $id)
     {
         return self::loadBy($pdo, [
             'id' => $id,
@@ -100,7 +101,8 @@ class Notification extends \Depage\Entity\PdoEntity
      *
      * @return      auth_user
      */
-    static public function loadBySid($pdo, $sid, $tag = null, $delivery = null) {
+    public static function loadBySid($pdo, $sid, $tag = null, $delivery = null)
+    {
         return self::loadBy($pdo, [
             'sid' => $sid,
             'tag' => $tag,
@@ -117,7 +119,8 @@ class Notification extends \Depage\Entity\PdoEntity
      * @param       Depage\Db\Pdo     $pdo        pdo object for database access
      * @param       String            $tag        tag with which to filter the notifications. SQL wildcards % and _ are allowed to match substrings.
      */
-    static public function loadByTag($pdo, $tag, $delivery = null) {
+    public static function loadByTag($pdo, $tag, $delivery = null)
+    {
         return self::loadBy($pdo, [
             'tag' => $tag,
             'delivery' => $delivery,
@@ -133,7 +136,8 @@ class Notification extends \Depage\Entity\PdoEntity
      * @param       Depage\Db\Pdo     $pdo        pdo object for database access
      * @param       String            $tag        tag with which to filter the notifications. SQL wildcards % and _ are allowed to match substrings.
      */
-    static public function loadByDelivery($pdo, $delivery, $count = null) {
+    public static function loadByDelivery($pdo, $delivery, $count = null)
+    {
         return self::loadBy($pdo, [
             'delivery' => $delivery,
         ], [], $count);
@@ -146,7 +150,7 @@ class Notification extends \Depage\Entity\PdoEntity
      * @param mixed $param
      * @return void
      **/
-    static public function loadBy($pdo, Array $search, Array $order = [], $limit = "")
+    public static function loadBy(\Depage\Db\Pdo $pdo, array $search, array $order = []): array
     {
         $notifications = [];
         $fields = "n." . implode(", n.", self::getFields());
@@ -191,8 +195,8 @@ class Notification extends \Depage\Entity\PdoEntity
             $orderBy = "ORDER BY " . implode(", ", $order);
         }
 
-        $sql =
-            "SELECT $fields
+        $sql
+            = "SELECT $fields
             FROM
                 {$pdo->prefix}_notifications AS n
                 $join
@@ -348,8 +352,9 @@ class Notification extends \Depage\Entity\PdoEntity
      *
      * @public
      */
-    public function save() {
-        $fields = array();
+    public function save()
+    {
+        $fields = [];
         $primary = self::$primary[0];
         $isNew = $this->data[$primary] === null;
 
@@ -375,7 +380,7 @@ class Notification extends \Depage\Entity\PdoEntity
                 $dirty[] = $primary;
             }
 
-            $params = array_intersect_key($this->data,  array_flip($dirty));
+            $params = array_intersect_key($this->data, array_flip($dirty));
 
             $cmd = $this->pdo->prepare($query);
             $success = $cmd->execute($params);
@@ -409,9 +414,9 @@ class Notification extends \Depage\Entity\PdoEntity
 
         if (!$isNew) {
             $query = $this->pdo->prepare("DELETE FROM {$this->pdo->prefix}_notifications WHERE $primary=:primary");
-            $sucess = $query->execute(array(
+            $sucess = $query->execute([
                 'primary' => $this->data[$primary],
-            ));
+            ]);
         }
 
         return true;
@@ -431,7 +436,7 @@ class Notification extends \Depage\Entity\PdoEntity
         $schema->setReplace(
             function ($tableName) use ($pdo) {
                 return $pdo->prefix . $tableName;
-            }
+            },
         );
         $schema->loadGlob(__DIR__ . "/Sql/*.sql");
         $schema->update();

@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @file    MailDelivery.php
  *
@@ -17,6 +18,18 @@ namespace Depage\Notifications;
  */
 class MailDelivery
 {
+    // {{{ variables
+    /**
+     * @brief pdo object for database access
+     **/
+    protected $pdo = null;
+
+    /**
+     * @brief from
+     **/
+    protected $from = null;
+    // }}}
+
     // {{{ __construct()
     /**
      * @brief __construct
@@ -56,10 +69,10 @@ class MailDelivery
     {
         $notifications = \Depage\Notifications\Notification::loadByDelivery($this->pdo, "mail", 10);
 
-        foreach($notifications as $n) {
+        foreach ($notifications as $n) {
             if (!empty($n->uid)) {
                 $user = \Depage\Auth\User::loadById($this->pdo, $n->uid);
-            } else if (!empty($n->sid)) {
+            } elseif (!empty($n->sid)) {
                 $user = \Depage\Auth\User::loadBySid($this->pdo, $n->sid);
             } else {
                 continue;
