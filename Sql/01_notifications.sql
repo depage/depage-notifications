@@ -8,7 +8,7 @@
     @version 1.5.0-beta.1
 */
 
-CREATE TABLE _notifications (
+CREATE TABLE `_notifications` (
     `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
     `sid` varchar(32) DEFAULT NULL,
     `uid` int(11) unsigned DEFAULT NULL,
@@ -25,4 +25,4 @@ CREATE TABLE _notifications (
 /*
     @version 1.5.6
 */
-ALTER TABLE _notifications ADD COLUMN `delivery` varchar(255) NOT NULL DEFAULT '' AFTER `options`;
+ALTER TABLE `_notifications` ADD COLUMN `delivery` varchar(255) NOT NULL DEFAULT ',notification,' AFTER `options`;

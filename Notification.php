@@ -150,7 +150,7 @@ class Notification extends \Depage\Entity\PdoEntity
      * @param mixed $param
      * @return void
      **/
-    public static function loadBy(\Depage\Db\Pdo $pdo, array $search, array $order = []): array
+    public static function loadBy(\Depage\Db\Pdo $pdo, array $search, array $order = [], $limit = null): array
     {
         $notifications = [];
         $fields = "n." . implode(", n.", self::getFields());
@@ -420,6 +420,29 @@ class Notification extends \Depage\Entity\PdoEntity
         }
 
         return true;
+    }
+    // }}}
+
+    // {{{ jsonSerialize()
+    /**
+     * @brief jsonSerialize
+     *
+     * Serializes the notification for transport, e.g. to a websocket client.
+     * Only the fields a client needs are included, id, uid and sid stay
+     * internal.
+     *
+     * @return array
+     **/
+    public function jsonSerialize(): array
+    {
+        return [
+            'type' => "notification",
+            'tag' => $this->tag,
+            'title' => $this->title,
+            'message' => $this->message,
+            'options' => $this->options,
+            'date' => $this->date,
+        ];
     }
     // }}}
 

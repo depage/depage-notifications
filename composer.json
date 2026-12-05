@@ -7,13 +7,19 @@
         "notifications"
     ],
     "require": {
+        "php": ">=8.3",
         "depage/db": "dev-master",
-        "depage/entity": "dev-master",
-        "depage/intl": "dev-master",
-        "php": " >= 5.3"
+        "depage/entity": "dev-master"
     },
     "require-dev": {
-        "phpunit/phpunit": "*"
+        "phpunit/phpunit": "^12.5",
+        "depage/tasks": "dev-master"
+    },
+    "suggest": {
+        "depage/auth": "Needed by MailDelivery to resolve the recipient of a notification",
+        "depage/intl": "Needed by MailDelivery to localize the notification mail",
+        "depage/mail": "Needed by MailDelivery to send the notification mail",
+        "depage/tasks": "Needed by MailDelivery to run the delivery as a background task"
     },
     "autoload": {
         "psr-4": { "Depage\\Notifications\\": "" }
