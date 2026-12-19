@@ -1,7 +1,6 @@
 {
     "name": "depage/notifications",
     "description": "depage-notifications is a simple notification class.",
-    "version": "1.5.0",
     "type": "library",
     "keywords": [
         "notifications"
@@ -14,8 +13,8 @@
 
     "require": {
         "php": ">=8.3",
-        "depage/db": "dev-main",
-        "depage/entity": "dev-main"
+        "depage/db": "^2.0",
+        "depage/entity": "^1.0"
     },
     "require-dev": {
         "php-cs-fixer/shim": "^3.86",
@@ -23,7 +22,7 @@
         "phpcompatibility/php-compatibility": "^9.3.5",
         "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
         "phpunit/phpunit": "^12.5",
-        "depage/tasks": "dev-main"
+        "depage/tasks": "^1.0"
     },
     "suggest": {
         "depage/auth": "Needed by MailDelivery to resolve the recipient of a notification",
